@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinyl & Vibes - Record Store & DJ Practice Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Vinyl & Vibes</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#price-checker">Price Check</a></li>
+            <li><a href="#genres">Genres</a></li>
+            <li><a href="#practice">Rooms</a></li>
+            <li><a href="#booking">Book</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Vinyl & Vibes</h1>
+            <p>Your local record store & DJ practice space</p>
+            <a href="#booking" class="btn">Book a Session</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Welcome to Vinyl & Vibes! We're a record store and DJ practice space dedicated to keeping vinyl culture alive. Whether you're digging for rare records or honing your mixing skills, this is your spot.</p>
+    </section>
+
+    <section id="price-checker" class="price-checker">
+        <h2>Vinyl Price Checker</h2>
+        <p class="section-subtitle">Find out what your records are worth</p>
+        
+        <div class="checker-container">
+            <div class="checker-form">
+                <div class="form-group">
+                    <label for="track-name">Track / Release Name</label>
+                    <input type="text" id="track-name" placeholder="e.g. Finally by Kings of Tomorrow">
+                </div>
+                <div class="form-group">
+                    <label for="label-name">Record Label</label>
+                    <input type="text" id="label-name" placeholder="e.g. Defected Records">
+                </div>
+                <button class="btn check-price-btn" onclick="checkPrice()">Check Price</button>
+            </div>
+
+            <div id="price-results" class="price-results hidden">
+                <div class="results-header">
+                    <h3 id="result-title">Track Name</h3>
+                    <p id="result-label">Label</p>
+                </div>
+                
+                <div class="price-cards">
+                    <div class="price-card discogs">
+                        <div class="price-source">
+                            <span class="source-icon">◉</span>
+                            Discogs
+                        </div>
+                        <div class="price-range">
+                            <span class="price-low" id="discogs-low">$5</span>
+                            <span class="price-separator">—</span>
+                            <span class="price-high" id="discogs-high">$25</span>
+                        </div>
+                        <p class="price-note">Based on <span id="discogs-sales">23</span> recent sales</p>
+                    </div>
+                    
+                    <div class="price-card ebay">
+                        <div class="price-source">
+                            <span class="source-icon">◉</span>
+                            eBay
+                        </div>
+                        <div class="price-range">
+                            <span class="price-low" id="ebay-low">$8</span>
+                            <span class="price-separator">—</span>
+                            <span class="price-high" id="ebay-high">$30</span>
+                        </div>
+                        <p class="price-note"><span id="ebay-listings">12</span> active listings</p>
+                    </div>
+                </div>
+
+                <div class="estimate-card">
+                    <h4>Our Estimate</h4>
+                    <div class="estimate-price" id="estimate-price">$15 - $22</div>
+                    <p class="estimate-note">Fair market value for VG+ condition</p>
+                    <div class="condition-guide">
+                        <span class="condition">Mint: +40%</span>
+                        <span class="condition">VG: -20%</span>
+                        <span class="condition">Good: -50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching markets...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="genres" class="genres">
+        <h2>Find Your Sound</h2>
+        <p class="section-subtitle">Explore different styles and book a session to practice your favourite genre</p>
+        <div class="card-fan">
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #ff6b35, #ff8c5a);"></div>
+                <div class="card-label">Funk</div>
+            </div>
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);"></div>
+                <div class="card-label">Soul</div>
+            </div>
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #3498db, #2980b9);"></div>
+                <div class="card-label">House</div>
+            </div>
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #1abc9c, #16a085);"></div>
+                <div class="card-label">Disco</div>
+            </div>
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></div>
+                <div class="card-label">Techno</div>
+            </div>
+            <div class="genre-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #f39c12, #d68910);"></div>
+                <div class="card-label">Trance</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="practice" class="practice">
+        <h2>DJ Practice Rooms</h2>
+        <p class="section-subtitle">Professional setups available for all skill levels</p>
+        <div class="rooms">
+            <div class="room">
+                <h3>Room A - Beginner</h3>
+                <ul>
+                    <li>2x Pioneer CDJ-400</li>
+                    <li>Pioneer DJM-450 Mixer</li>
+                    <li>Studio Monitors</li>
+                </ul>
+                <p class="price">$15/hour</p>
+            </div>
+            <div class="room">
+                <h3>Room B - Pro</h3>
+                <ul>
+                    <li>2x Technics 1200MK7</li>
+                    <li>Pioneer DJM-900NXS2</li>
+                    <li>Full PA System</li>
+                </ul>
+                <p class="price">$25/hour</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <h2>Book Your Session</h2>
+        <div class="booking-container">
+            <div class="booking-card">
+                <div class="booking-header">
+                    <span class="booking-price">From <strong>$15</strong> / hour</span>
+                    <span class="booking-rating">★ 4.9 · 127 sessions</span>
+                </div>
+                <form class="booking-form">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Start Time</label>
+                            <select id="time" name="time" required>
+                                <option value="">Select time</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="room">Room</label>
+                            <select id="room" name="room" required>
+                                <option value="">Select room</option>
+                                <option value="room-a">Room A - Beginner ($15/hr)</option>
+                                <option value="room-b">Room B - Pro ($25/hr)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Duration</label>
+                            <select id="duration" name="duration" required>
+                                <option value="">Select duration</option>
+                                <option value="1">1 hour</option>
+                                <option value="2">2 hours</option>
+                                <option value="3">3 hours</option>
+                                <option value="4">4 hours</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                    </div>
+                    <button type="submit" class="btn booking-btn">Request to Book</button>
+                    <p class="booking-note">You won't be charged yet. We'll confirm availability first.</p>
+                </form>
+            </div>
+            <div class="booking-info">
+                <div class="info-card">
+                    <h3>What's Included</h3>
+                    <ul>
+                        <li>✓ Full access to DJ equipment</li>
+                        <li>✓ Headphones provided</li>
+                        <li>✓ Aux cord for your music</li>
+                        <li>✓ Air conditioning</li>
+                        <li>✓ Free WiFi</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>House Rules</h3>
+                    <ul>
+                        <li>✓ No food or drinks near equipment</li>
+                        <li>✓ Treat gear with respect</li>
+                        <li>✓ 24hr cancellation policy</li>
+                        <li>✓ Arrive 5 mins early</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="labels-section">
+        <h2>Labels We Love</h2>
+        <div class="marquee">
+            <div class="marquee-content">
+                <span>Defected</span><span>•</span><span>Subliminal</span><span>•</span><span>Soulfuric</span><span>•</span><span>Strictly Rhythm</span><span>•</span><span>Nervous</span><span>•</span><span>MAW Records</span><span>•</span><span>Trax Records</span><span>•</span><span>Toolroom</span><span>•</span><span>Dirtybird</span><span>•</span><span>Drumcode</span><span>•</span><span>Kompakt</span><span>•</span>
+            </div>
+            <div class="marquee-content">
+                <span>Defected</span><span>•</span><span>Subliminal</span><span>•</span><span>Soulfuric</span><span>•</span><span>Strictly Rhythm</span><span>•</span><span>Nervous</span><span>•</span><span>MAW Records</span><span>•</span><span>Trax Records</span><span>•</span><span>Toolroom</span><span>•</span><span>Dirtybird</span><span>•</span><span>Drumcode</span><span>•</span><span>Kompakt</span><span>•</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact & Hours</h2>
+        <div class="contact-info">
+            <div class="info-block">
+                <h3>Location</h3>
+                <p>123 Beat Street<br>Your City, ST 12345</p>
+            </div>
+            <div class="info-block">
+                <h3>Hours</h3>
+                <p>Mon-Sat: 11am - 9pm<br>Sun: 12pm - 6pm</p>
+            </div>
+            <div class="info-block">
+                <h3>Get in Touch</h3>
+                <p>hello@vinylandvibes.com<br>(555) 123-4567</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Vinyl & Vibes. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function checkPrice() {
+            const trackName = document.getElementById('track-name').value;
+            const labelName = document.getElementById('label-name').value;
+
+            if (!trackName) {
+                alert('Please enter a track name');
+                return;
+            }
+
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('price-results').classList.add('hidden');
+
+            setTimeout(() => {
+                const hash = trackName.length + (labelName.length * 2);
+                const basePrice = 8 + (hash % 30);
+                
+                const discogsLow = basePrice - 3 + Math.floor(Math.random() * 5);
+                const discogsHigh = basePrice + 10 + Math.floor(Math.random() * 15);
+                const ebayLow = discogsLow + Math.floor(Math.random() * 5);
+                const ebayHigh = discogsHigh + Math.floor(Math.random() * 10);
+                
+                const estimateLow = Math.round((discogsLow + ebayLow) / 2);
+                const estimateHigh = Math.round((discogsHigh + ebayHigh) / 2 * 0.85);
+
+                document.getElementById('result-title').textContent = trackName;
+                document.getElementById('result-label').textContent = labelName || 'Unknown Label';
+                
+                document.getElementById('discogs-low').textContent = '$' + discogsLow;
+                document.getElementById('discogs-high').textContent = '$' + discogsHigh;
+                document.getElementById('discogs-sales').textContent = 15 + Math.floor(Math.random() * 40);
+                
+                document.getElementById('ebay-low').textContent = '$' + ebayLow;
+                document.getElementById('ebay-high').textContent = '$' + ebayHigh;
+                document.getElementById('ebay-listings').textContent = 5 + Math.floor(Math.random() * 20);
+                
+                document.getElementById('estimate-price').textContent = '$' + estimateLow + ' - $' + estimateHigh;
+
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('price-results').classList.remove('hidden');
+            }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.checker-form input');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') checkPrice();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

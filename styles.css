@@ -1,0 +1,724 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background: #faf9f6;
+}
+
+h1, h2, h3 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* NAV */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: #000;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2rem;
+    color: #ff6b35;
+    letter-spacing: 4px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff6b35;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 8rem;
+    color: #ff6b35;
+    letter-spacing: 10px;
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: #ff6b35;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* SECTIONS */
+section {
+    padding: 7rem 10%;
+}
+
+section h2 {
+    font-size: 4rem;
+    text-align: center;
+    color: #000;
+    margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #888;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 3rem;
+}
+
+/* ABOUT */
+.about {
+    background: #fff;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 2;
+}
+
+/* PRICE CHECKER */
+.price-checker {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    text-align: center;
+}
+
+.price-checker h2 {
+    color: #fff;
+}
+
+.checker-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.checker-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.checker-form .form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.checker-form label {
+    display: block;
+    color: #aaa;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+}
+
+.checker-form input {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+}
+
+.checker-form input::placeholder {
+    color: #555;
+}
+
+.checker-form input:focus {
+    outline: none;
+    border-color: #ff6b35;
+    background: rgba(0,0,0,0.5);
+}
+
+.check-price-btn {
+    width: 100%;
+    padding: 1.3rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.price-results {
+    animation: fadeIn 0.5s ease;
+}
+
+.price-results.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.results-header {
+    margin-bottom: 2rem;
+}
+
+.results-header h3 {
+    color: #ff6b35;
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.results-header p {
+    color: #888;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.price-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.price-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: left;
+}
+
+.price-source {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #888;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.source-icon {
+    font-size: 0.7rem;
+}
+
+.price-card.discogs .source-icon { color: #ff5500; }
+.price-card.ebay .source-icon { color: #0064d2; }
+
+.price-range {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.price-low, .price-high {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.price-separator {
+    color: #444;
+}
+
+.price-note {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.estimate-card {
+    background: linear-gradient(135deg, #ff6b35, #ff8c5a);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.estimate-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0.5rem;
+}
+
+.estimate-price {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.estimate-note {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.condition-guide {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.condition {
+    background: rgba(0,0,0,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.loading {
+    padding: 3rem;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #ff6b35;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #888;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* GENRES */
+.genres {
+    background: #faf9f6;
+    overflow: hidden;
+}
+
+.card-fan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 420px;
+    position: relative;
+}
+
+.genre-card {
+    width: 180px;
+    height: 260px;
+    border-radius: 16px;
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.genre-card:nth-child(1) { transform: rotate(-25deg) translateX(-230px); z-index: 1; }
+.genre-card:nth-child(2) { transform: rotate(-15deg) translateX(-140px); z-index: 2; }
+.genre-card:nth-child(3) { transform: rotate(-5deg) translateX(-45px); z-index: 3; }
+.genre-card:nth-child(4) { transform: rotate(5deg) translateX(45px); z-index: 4; }
+.genre-card:nth-child(5) { transform: rotate(15deg) translateX(140px); z-index: 5; }
+.genre-card:nth-child(6) { transform: rotate(25deg) translateX(230px); z-index: 6; }
+
+.genre-card:hover {
+    transform: rotate(0) translateY(-80px) scale(1.25) !important;
+    z-index: 100;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+}
+
+.card-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: #fff;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+/* PRACTICE ROOMS */
+.practice {
+    background: #fff;
+    text-align: center;
+}
+
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.room {
+    background: #faf9f6;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.room:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.room h3 {
+    color: #ff6b35;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.room ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.room li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-family: 'Space Grotesk', sans-serif;
+    color: #666;
+}
+
+.price {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    letter-spacing: 2px;
+}
+
+/* BOOKING */
+.booking {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 7rem 10%;
+}
+
+.booking h2 {
+    color: #fff;
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.booking-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.booking-price strong {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.booking-rating {
+    color: #ff6b35;
+    font-weight: 600;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+.booking-btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.booking-note {
+    text-align: center;
+    color: #999;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+}
+
+.booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #000;
+}
+
+.info-card ul {
+    list-style: none;
+}
+
+.info-card li {
+    padding: 0.6rem 0;
+    color: #555;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* LABELS MARQUEE */
+.labels-section {
+    background: #000;
+    padding: 5rem 0;
+    overflow: hidden;
+}
+
+.labels-section h2 {
+    font-size: 1rem;
+    color: #555;
+    letter-spacing: 6px;
+    margin-bottom: 3rem;
+}
+
+.marquee {
+    display: flex;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: flex;
+    animation: scroll 25s linear infinite;
+}
+
+.marquee-content span {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2.5rem;
+    color: #ff6b35;
+    padding: 0 1.5rem;
+    letter-spacing: 5px;
+}
+
+.marquee-content span:nth-child(even) {
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.marquee:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* CONTACT */
+.contact {
+    background: #000;
+}
+
+.contact h2 {
+    color: #ff6b35;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    text-align: center;
+}
+
+.info-block h3 {
+    color: #ff6b35;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.info-block p {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #888;
+    line-height: 2;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    border-top: 1px solid #222;
+    padding: 2rem;
+    text-align: center;
+    color: #444;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .booking-container { grid-template-columns: 1fr; }
+    .contact-info { grid-template-columns: 1fr; gap: 2rem; }
+    .genre-card { width: 140px; height: 200px; }
+    .genre-card:nth-child(1) { transform: rotate(-20deg) translateX(-140px); }
+    .genre-card:nth-child(2) { transform: rotate(-12deg) translateX(-85px); }
+    .genre-card:nth-child(3) { transform: rotate(-4deg) translateX(-28px); }
+    .genre-card:nth-child(4) { transform: rotate(4deg) translateX(28px); }
+    .genre-card:nth-child(5) { transform: rotate(12deg) translateX(85px); }
+    .genre-card:nth-child(6) { transform: rotate(20deg) translateX(140px); }
+    .price-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; padding: 1rem; }
+    .nav-links { margin-top: 1rem; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .hero-content h1 { font-size: 4rem; letter-spacing: 5px; }
+    section { padding: 5rem 5%; }
+    section h2 { font-size: 3rem; }
+    .form-group-row { grid-template-columns: 1fr; }
+    .card-fan { height: 320px; }
+    .card-label { font-size: 1.1rem; }
+    .marquee-content span { font-size: 1.8rem; }
+    .estimate-price { font-size: 2.5rem; }
+    .checker-form { padding: 1.5rem; }
+}
+
+@media (max-width: 500px) {
+    .hero-content h1 { font-size: 3rem; }
+    .genre-card { width: 100px; height: 150px; }
+    .genre-card:nth-child(1) { transform: rotate(-18deg) translateX(-95px); }
+    .genre-card:nth-child(2) { transform: rotate(-11deg) translateX(-57px); }
+    .genre-card:nth-child(3) { transform: rotate(-4deg) translateX(-19px); }
+    .genre-card:nth-child(4) { transform: rotate(4deg) translateX(19px); }
+    .genre-card:nth-child(5) { transform: rotate(11deg) translateX(57px); }
+    .genre-card:nth-child(6) { transform: rotate(18deg) translateX(95px); }
+    .card-label { font-size: 0.9rem; padding: 0.8rem; }
+}
